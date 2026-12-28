@@ -235,9 +235,7 @@
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      display: block;
     }
 
     /* Ad Slot */
@@ -792,9 +790,7 @@
     .sub-card-title {
       font-size: 1.06rem;
       margin: 0 0 12px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
+      display: block;
     }
 
     /* Spec Filter List */
@@ -954,8 +950,32 @@
       text-align: center;
       font-size: 0.82rem;
       font-weight: 700;
-      padding: 7px 6px;
+      padding: 8px 6px;
       border-radius: 8px;
+      line-height: 1.35;
+    }
+
+    .pan-col-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .skip-note {
+      margin-top: 12px;
+      padding: 11px 13px;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    .is-hidden {
+      display: none !important;
     }
 
     .pan-col-yes {
@@ -1318,7 +1338,7 @@
         <section class="step-card" aria-labelledby="step1-title">
           <div class="step-header">
             <span class="step-pill">Step 1</span>
-            <h2 id="step1-title" class="step-title">今の状況をお聞きします</h2>
+            <h2 id="step1-title" class="step-title"><span class="ib">今の状況を</span><span class="ib">お聞きします</span></h2>
           </div>
 
           <div class="q-block">
@@ -1346,7 +1366,7 @@
             </div>
             <label class="sub-toggle" id="separateDryerLabel">
               <input type="checkbox" id="separateDryer">
-              <span>別乾燥機（乾太くん・電気衣類乾燥機など）を使用中</span>
+              <span id="separateDryerText">別乾燥機（乾太くん・電気衣類乾燥機など）を使用中</span>
             </label>
           </div>
 
@@ -1438,7 +1458,11 @@
             </div>
           </div>
 
-          <div class="q-block">
+          <div id="firstBuyerSkipNote" class="skip-note is-hidden" role="status">
+            「はじめて購入」を選んだため、現在の乾かし方（Q6・Q7）はスキップしています。下のStep 2でこれからの希望を選んでください。
+          </div>
+
+          <div class="q-block" id="q6Block">
             <div class="q-head">
               <span class="q-badge">Q6</span>
               <span class="q-label">普段（晴れの日）の乾かし方は？</span>
@@ -1463,7 +1487,7 @@
             </div>
           </div>
 
-          <div class="q-block">
+          <div class="q-block" id="q7Block">
             <div class="q-head">
               <span class="q-badge">Q7</span>
               <span class="q-label">雨の日の乾かし方は？</span>
@@ -1493,13 +1517,13 @@
         <section class="step-card" aria-labelledby="step2-title">
           <div class="step-header">
             <span class="step-pill">Step 2</span>
-            <h2 id="step2-title" class="step-title">これからの希望をお聞きします</h2>
+            <h2 id="step2-title" class="step-title"><span class="ib">これからの希望を</span><span class="ib">お聞きします</span></h2>
           </div>
 
           <div class="q-block">
             <div class="q-head">
               <span class="q-badge">Q8</span>
-              <span class="q-label">買い替え後の乾燥の希望は？</span>
+              <span class="q-label" id="q8Label">買い替え後の乾燥の希望は？</span>
             </div>
             <div class="opt-grid-2" data-q="wantDry">
               <button type="button" class="opt-btn" data-val="none">
@@ -1649,16 +1673,15 @@
       </h2>
 
       <h3 style="font-size:1.02rem; margin-bottom:8px;">
-        <span class="ib">1. 防水パン・排水口タイプを選ぶ</span>
-        <span class="ib">（6パターン）</span>
+        <span class="ib">1. 防水パン・排水口の</span><span class="ib">タイプを選ぶ</span><span class="ib">（6パターン）</span>
       </h3>
       <p style="font-size:0.86rem; color:var(--text-sub); margin-top:0; margin-bottom:14px;">
         防水パンは「排水エルボ（排水ホースと床の排水口をつなぐL字部品）の有無」「排水口の位置」「足台の有無」によって、追加の有料部品が必要になるか決まります。ご自宅に近い形をタップしてください。
       </p>
 
       <div class="pan-header-row">
-        <div class="pan-col-head pan-col-yes">排水エルボあり（L字部品あり）</div>
-        <div class="pan-col-head pan-col-no">排水エルボなし</div>
+        <div class="pan-col-head pan-col-yes">排水エルボあり<span class="pan-col-sub">L字の接続部品あり</span></div>
+        <div class="pan-col-head pan-col-no">排水エルボなし<span class="pan-col-sub">L字の接続部品なし</span></div>
       </div>
 
       <div class="pan-grid" id="panGrid">
@@ -1743,7 +1766,7 @@
         排水口が本体の真下に重なりにくく、排水エルボも備わっているため、追加の排水部品なしで設置できるケースがほとんどです。
       </div>
 
-      <h3 style="font-size:1.02rem; margin-bottom:8px;">2. 自宅の実測メモ（任意・コピーに反映）</h3>
+      <h3 style="font-size:1.02rem; margin-bottom:8px;"><span class="ib">2. 自宅の実測メモ</span><span class="ib">（任意・コピーに反映）</span></h3>
       <p style="font-size:0.85rem; color:var(--text-sub); margin-top:0; margin-bottom:12px;">
         メジャーで測った数字を入れておくと、下の「診断＆実測メモをコピー」にまとめて出力され、店頭スタッフに見せるだけで話が早くなります。
       </p>
@@ -1797,7 +1820,7 @@
         </div>
       </div>
 
-      <h3 style="font-size:1.02rem; margin-bottom:8px;">3. 購入前チェックリスト</h3>
+      <h3 style="font-size:1.02rem; margin-bottom:8px;"><span class="ib">3. 購入前チェックリスト</span></h3>
       <ul class="checklist">
         <li><label><input type="checkbox"><span>防水パンの内寸（幅・奥行）と、排水口・エルボの形を確認した</span></label></li>
         <li><label><input type="checkbox"><span>蛇口の高さを測り、本体や上ブタに当たらないか確認した</span></label></li>
@@ -1821,10 +1844,10 @@
 
     <!-- Editorial Guide & Table & Glossary -->
     <section id="guide" class="card" aria-labelledby="guide-heading">
-      <h2 id="guide-heading" class="section-heading">元家電販売員の選び方ポイント</h2>
+      <h2 id="guide-heading" class="section-heading"><span class="ib">元家電販売員の</span><span class="ib">選び方ポイント</span></h2>
 
       <div class="guide-block">
-        <h3>1. 「ドラム式なら全部お任せ」の落とし穴と、分けて乾燥するリアル</h3>
+        <h3><span class="ib">1. 「ドラム式なら全部お任せ」の</span><span class="ib">落とし穴と、</span><span class="ib">分けて乾燥するリアル</span></h3>
         <p>
           ドラム式洗濯乾燥機は家事の時短に非常に強力ですが、実際の暮らしでは「縮みやすいおしゃれ着や子ども服は干して、タオルや小物だけ乾燥機にかける」という使い方に落ち着くご家庭も少なくありません。
           このように<strong>乾燥にかける量を絞る使い方</strong>であれば、洗浄力と価格、お手入れのしやすさのバランスが良い「縦型（乾燥付き）」も十分に有力な選択肢になります。
@@ -1835,7 +1858,7 @@
       </div>
 
       <div class="guide-block">
-        <h3>2. カタログ容量の目安と「乾燥容量」の違い</h3>
+        <h3><span class="ib">2. カタログ容量の目安と</span><span class="ib">「乾燥容量」の違い</span></h3>
         <p>
           洗濯物の目安は「1人1日あたり約1.5kg」と言われますが、シーツや毛布、週末のまとめ洗いを含めると、少し余裕のある容量を選ぶ方が洗濯槽の中で衣類がよく動き、汚れ落ちも安定します。
           なお、乾燥機能付き（特にドラム式）は<strong>乾燥できる容量が洗濯容量の半分強（例：洗濯12kg・乾燥6kg）</strong>になる点に注意が必要です。
@@ -1875,7 +1898,7 @@
       </div>
 
       <div class="guide-block">
-        <h3>3. 初めてでもわかる洗濯機の専門用語ミニ辞典</h3>
+        <h3><span class="ib">3. 初めてでもわかる</span><span class="ib">洗濯機の専門用語ミニ辞典</span></h3>
         <dl class="glossary-grid">
           <div class="glossary-item">
             <dt>インバーター</dt>
@@ -1913,7 +1936,7 @@
 
     <!-- FAQ -->
     <section id="faq" class="card" aria-labelledby="faq-heading">
-      <h2 id="faq-heading" class="section-heading">よくある質問（FAQ）</h2>
+      <h2 id="faq-heading" class="section-heading"><span class="ib">よくある質問（FAQ）</span></h2>
       <div class="faq-list">
         <details class="faq-item">
           <summary>縦型の乾燥機能付きは本当にアリ？いらないと言われる理由は？</summary>
@@ -2093,8 +2116,31 @@
 
       let lastResultSummary = null;
 
+      function syncFirstBuyerUI() {
+        const isFirst = state.currentType === 'first';
+        const q6Block = document.getElementById('q6Block');
+        const q7Block = document.getElementById('q7Block');
+        const skipNote = document.getElementById('firstBuyerSkipNote');
+        const q8Label = document.getElementById('q8Label');
+        const sepText = document.getElementById('separateDryerText');
+
+        if (q6Block) q6Block.classList.toggle('is-hidden', isFirst);
+        if (q7Block) q7Block.classList.toggle('is-hidden', isFirst);
+        if (skipNote) skipNote.classList.toggle('is-hidden', !isFirst);
+        if (q8Label) q8Label.textContent = isFirst ? '購入後の乾燥の希望は？' : '買い替え後の乾燥の希望は？';
+        if (sepText) {
+          sepText.textContent = isFirst
+            ? '新居に別乾燥機（乾太くん・電気衣類乾燥機など）がある'
+            : '別乾燥機（乾太くん・電気衣類乾燥機など）を使用中';
+        }
+      }
+
       function calcDiagnosis() {
+        syncFirstBuyerUI();
         const p = state.priorities;
+        const isFirst = state.currentType === 'first';
+        const hasCurrentDry = !isFirst;
+        const isRoomDry = hasCurrentDry && (state.sunnyDry === 'room' || state.rainyDry === 'room');
         const isApt = state.housing === 'apt_ev' || state.housing === 'apt_stairs';
         const isStairs = state.housing === 'house_2f' || state.housing === 'apt_stairs';
 
@@ -2141,7 +2187,7 @@
             recLabel = '縦型（乾燥なし）＋除湿機／浴室乾燥';
             grade = '〜5万円のシンプル縦型＋部屋干し工夫';
             headline = 'ご予算と頻度から「乾燥なし縦型＋部屋干し対策」が現実的です';
-          } else if (state.rainyDry === 'bath' && !p.has('time')) {
+          } else if (hasCurrentDry && state.rainyDry === 'bath' && !p.has('time')) {
             recType = 'tate_nodry';
             recLabel = '縦型（乾燥なし）※浴室乾燥を活用';
             grade = 'インバーター縦型（6〜10万円目安）';
@@ -2209,14 +2255,17 @@
         } else if (state.wantDry === 'towel' && isDrum) {
           comments.push('衣類を分けて干しつつタオル類だけ乾燥する運用は、乾燥前に衣類をほぐす流れになるため、実はドラム式の内部詰まり予防とも相性が良いです。タオルの仕上がりと電気代を抑えるならヒートポンプ式を選びましょう。');
         }
-        if (state.sunnyDry === 'bath' && isDrum) {
+        if (hasCurrentDry && state.sunnyDry === 'bath' && isDrum) {
           comments.push('普段から浴室乾燥を活用されているなら、ヒートポンプ式ドラムへ切り替えると「干す手間」と「光熱費」の両方を大きく減らせるため、投資効果が最も出やすいケースです。');
         }
-        if (state.sunnyDry === 'outside' && state.wantDry === 'all' && isDrum) {
+        if (hasCurrentDry && state.sunnyDry === 'outside' && state.wantDry === 'all' && isDrum) {
           comments.push('外干しからまるごと乾燥への切り替えは家事の時短効果が絶大です。ただし乾燥できる容量は洗濯容量の半分強（例：洗濯12kg・乾燥6kg）になる点と、搬入サイズの事前計測だけは忘れずに確認してください。');
         }
         if (state.currentType === 'tate_nodry' && isDrum) {
           comments.push('縦型からドラム式への買い替えは本体サイズと重さ（約70〜85kg）が大きく変わります。下の「防水パン・サイズチェック」で設置可否を必ず確認しておきましょう。');
+        }
+        if (isFirst) {
+          comments.push('はじめての購入では、本体の性能と同じくらい「防水パンの内寸・蛇口の高さ・搬入経路の幅」の事前確認が安心材料になります。下のサイズチェックもぜひご活用ください。');
         }
         if (isStairs) {
           comments.push('階段搬入が必要な環境のため、特にドラム式や10kg以上の大型機は「階段の踊り場・手すり幅」と追加搬入料金の有無を購入前に確認しておくと安心です。');
@@ -2238,7 +2287,7 @@
           });
           specs.push({
             cat: 'お手入れ・洗浄構造',
-            val: (state.dirt === 'heavy' || state.sunnyDry === 'room' || state.rainyDry === 'room' || p.has('mold'))
+            val: (state.dirt === 'heavy' || isRoomDry || p.has('mold'))
               ? '温水洗浄／バブル系 ＋ 乾燥経路の自動お掃除'
               : '乾燥フィルターのお手入れ軽減構造',
             desc: 'ドラム式は叩き洗いのため、皮脂・ニオイ対策には温水やファインバブルが効果的。さらにフィルターやパッキンの掃除を省ける構造を選ぶと満足度が長続きします。'
@@ -2292,7 +2341,7 @@
             });
           }
         }
-        if (state.dirt === 'heavy' || state.sunnyDry === 'room' || state.rainyDry === 'room' || p.has('mold') || p.has('wash')) {
+        if (state.dirt === 'heavy' || isRoomDry || p.has('mold') || p.has('wash')) {
           goodFeatures.push({
             title: '温水洗浄（お湯洗い）または ファインバブル洗浄',
             desc: '冷水では落ちにくい皮脂汚れや部屋干し臭の原因菌に効果的。つけ置き洗いの手間を減らしたいご家庭ほど「知ってよかった」と感じやすい機能です。'
@@ -2304,7 +2353,7 @@
             desc: '洗剤の銘柄が固定されていて、定期的なタンク洗浄が苦にならない方なら毎回の計量が消えて非常に快適です（向かない人の条件は下の「省いてもOK」も参照）。'
           });
         }
-        if (!isDrum && (state.sunnyDry === 'room' || state.rainyDry === 'room') && recType === 'tate_nodry') {
+        if (!isDrum && (isRoomDry || isFirst) && recType === 'tate_nodry') {
           goodFeatures.push({
             title: '部屋干しモード（風乾燥・長め脱水）',
             desc: 'ヒーターを使わずに高速回転と風の力で水分をしっかり飛ばす機能。乾燥なし縦型でも、部屋干しの乾く時間を短縮できて生乾き臭対策に役立ちます。'
@@ -2361,7 +2410,7 @@
           if (p.has('wrinkle')) { scores.hitachi += 9; scores.toshiba += 5; }
           if (p.has('quiet') || isApt) { scores.toshiba += 8; scores.panasonic += 5; }
           if (p.has('wash') || state.dirt === 'heavy') { scores.panasonic += 6; scores.toshiba += 6; scores.hitachi += 6; scores.aqua += 5; }
-          if (p.has('mold') || state.sunnyDry === 'room' || state.rainyDry === 'room') { scores.toshiba += 7; scores.sharp += 6; scores.panasonic += 6; scores.aqua += 5; }
+          if (p.has('mold') || isRoomDry) { scores.toshiba += 7; scores.sharp += 6; scores.panasonic += 6; scores.aqua += 5; }
           if (state.space === 'narrow') { scores.aqua += 12; scores.hisense += 9; scores.sharp += 4; }
           if (p.has('price') || state.budget === '10to20') {
             scores.aqua += 8; scores.sharp += 6; scores.hisense += 7; scores.iris += 5;
@@ -2384,7 +2433,7 @@
           if (p.has('reach')) { scores.panasonic += 9; scores.hitachi += 4; }
           if (p.has('price') || state.budget === '5to10') { scores.sharp += 7; scores.toshiba += 4; scores.panasonic -= 5; }
           if (p.has('care')) { scores.sharp += 5; scores.hitachi += 5; scores.panasonic += 4; }
-          if (state.sunnyDry === 'room' || state.rainyDry === 'room') { scores.toshiba += 6; scores.sharp += 5; }
+          if (isRoomDry) { scores.toshiba += 6; scores.sharp += 5; }
         } else {
           // 縦型（乾燥なし）：全8社フェア比較！
           scores.hitachi += 7;
@@ -2423,7 +2472,7 @@
           if (p.has('reach')) { scores.panasonic += 9; scores.hisense += 7; scores.haier += 4; }
           if (p.has('rack') || state.separateDryer) { scores.haier += 8; scores.iris += 7; scores.panasonic += 5; scores.aqua += 4; }
           if (state.space === 'narrow') { scores.hisense += 8; scores.haier += 7; scores.aqua += 4; }
-          if (state.sunnyDry === 'room' || state.rainyDry === 'room') { scores.toshiba += 6; scores.aqua += 5; scores.iris += 4; }
+          if (isRoomDry) { scores.toshiba += 6; scores.aqua += 5; scores.iris += 4; }
           if (state.people === '4+' && state.freq === 'bulk') { scores.aqua += 7; scores.hitachi += 6; scores.toshiba += 5; }
         }
 
@@ -2531,22 +2580,22 @@
           ${drumWarnHtml}
 
           <div class="result-sub-card">
-            <h3 class="sub-card-title">あなたに合う基本スペックの絞り込み</h3>
+            <h3 class="sub-card-title"><span class="ib">あなたに合う</span><span class="ib">基本スペックの絞り込み</span></h3>
             <div class="spec-list">${specsHtml}</div>
           </div>
 
           <div class="result-sub-card">
-            <h3 class="sub-card-title">暮らしが変わる！注目したいおすすめ機能</h3>
+            <h3 class="sub-card-title"><span class="ib">暮らしが変わる！</span><span class="ib">注目したいおすすめ機能</span></h3>
             <ul class="advice-list">${goodHtml}</ul>
           </div>
 
           <div class="result-sub-card">
-            <h3 class="sub-card-title">予算調整・相性で省いてもOKな機能</h3>
+            <h3 class="sub-card-title"><span class="ib">予算調整・相性で</span><span class="ib">省いてもOKな機能</span></h3>
             <ul class="advice-list">${skipHtml}</ul>
           </div>
 
           <div class="result-sub-card">
-            <h3 class="sub-card-title">相性のいいメーカー傾向（8社から選出）</h3>
+            <h3 class="sub-card-title"><span class="ib">相性のいい</span><span class="ib">メーカー傾向</span><span class="ib">（8社から選出）</span></h3>
             <div class="maker-list">${makersHtml}</div>
           </div>
         `;
